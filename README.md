@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://umbrel.com"><img src="https://img.shields.io/badge/umbrelOS-Compatible-5351FB?style=flat-square&logo=linux" alt="umbrelOS Compatible" /></a>
-  <a href="https://github.com/makrron/umbrel-community-app-store"><img src="https://img.shields.io/badge/Apps-2%20Available-brightgreen?style=flat-square" alt="Available Apps" /></a>
+  <a href="https://github.com/makrron/umbrel-community-app-store"><img src="https://img.shields.io/badge/Apps-3%20Available-brightgreen?style=flat-square" alt="Available Apps" /></a>
   <a href="https://github.com/makrron/umbrel-community-app-store/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" /></a>
 </p>
 
@@ -18,6 +18,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-overleaf/icon.svg" width="32" height="32" valign="middle" /> **Overleaf** | Collaborative real-time LaTeX editor with instant PDF preview | `Developer` | `8185` | ![x86_64](https://img.shields.io/badge/arch-x86__64-informational?style=flat-square) |
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-simple-torrent/icon.svg" width="32" height="32" valign="middle" /> **SimpleTorrent** | Fast torrent client with modernized scrapers & shared downloads | `Networking` | `8086` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
+| <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.svg" width="32" height="32" valign="middle" /> **FacturaScripts** | Open-source ERP, invoicing, and accounting software | `Finance` | `8186` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
 
 ---
 
@@ -97,12 +98,23 @@ A lightweight remote torrent client with a web interface, built on a modernized 
 
 ---
 
+### 🧾 FacturaScripts (v2026.72)
+
+Open-source ERP, invoicing, and accounting software powered by PHP and MySQL 8.0.
+
+* **Pre-configured Database**: Automatically wired to a dedicated MySQL 8.0 container with healthcheck gating and deterministic credentials via `exports.sh`.
+* **Persistent Storage**: Web root (`/var/www/html`) and MySQL data (`/var/lib/mysql`) persist under Umbrel's managed `data/` directory.
+* **Multi-Arch Native**: Official support for `amd64` (x86_64) and `arm64` (aarch64).
+
+---
+
 ## 🛠️ Requirements & Compatibility
 
 * **umbrelOS**: 1.0 or newer (tested on 1.3+)
 * **Architecture**:
   * **Overleaf**: Intel/AMD (`x86_64`)
   * **SimpleTorrent**: Intel/AMD (`x86_64`) and ARM64 (`aarch64`)
+  * **FacturaScripts**: Intel/AMD (`x86_64`) and ARM64 (`aarch64`)
 
 ---
 

@@ -1,0 +1,51 @@
+manifestVersion: 1.1
+id: makrron-facturascripts
+storage:
+  dataRoot: data
+category: finance
+name: FacturaScripts
+version: "2026.72"
+tagline: Open-source ERP, invoicing, and accounting software
+description: >-
+  FacturaScripts is a modern, open-source ERP, invoicing, and accounting platform built with PHP and Bootstrap 5. Designed for freelancers, SMEs, and accounting firms, it provides fast, intuitive management of invoices, quotes, delivery notes, customers, suppliers, inventory, and taxes.
+
+
+  ### ✨ Key Features
+
+  - **Invoicing & Quotes**: Generate, manage, and export quotes, orders, delivery notes, and invoices with customizable PDF templates.
+
+  - **Accounting & Taxes**: Automated double-entry accounting, chart of accounts, tax summaries, and financial reporting.
+
+  - **CRM & Contacts**: Centralized customer, supplier, and lead management with full document history.
+
+  - **Extensible Plugin Ecosystem**: Install official and community plugins directly from the built-in admin panel.
+
+  - **100% Private & Self-Hosted**: All business, client, and accounting data stays locally on your Umbrel server.
+
+
+  ### 🛠️ First-Time Setup
+
+  On first launch, FacturaScripts will automatically connect to the bundled MySQL 8.0 database using pre-configured environment variables (`FS_DB_HOST=makrron-facturascripts_mysql_1`, `FS_DB_PORT=3306`, `FS_DB_NAME=facturascripts`, `FS_DB_USER=facturascripts`). Complete the web installer to create your administrator account and select your country/accounting plan.
+releaseNotes: >-
+  - Initial release for the Makrron Community App Store (FacturaScripts 2026.72).
+
+  - Bundled MySQL 8.0 database with healthcheck gating and deterministic credentials via exports.sh.
+
+  - Native multi-architecture support for both x86_64 (amd64) and ARM64 (Raspberry Pi 4/5, Umbrel Home).
+
+  - Full umbrelOS 2.0/2.1 compatibility: movable external storage (storage.dataRoot: data), pre-start hook for clean MySQL initialization, and local self-signed HTTPS reverse-proxy support.
+developer: FacturaScripts
+website: https://facturascripts.com
+dependencies: []
+repo: https://github.com/NeoRazorX/facturascripts
+support: https://facturascripts.com/contacto
+port: 8186
+gallery: []
+path: ""
+icon: https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.svg
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+permissions: []
+submitter: makrron
+submission: https://github.com/makrron/umbrel-community-app-store

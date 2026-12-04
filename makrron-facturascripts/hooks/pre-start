@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure data directories and Apache reverse-proxy config exist for umbrelOS 2.0/2.1
+# storage management (including external drive moves) and remove .gitkeep from MySQL
+# data dir so first-time init succeeds.
+
+APP_DIR="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")"
+DATA_ROOT="${APP_DATA_ROOT:-${APP_DIR}/data}"
+
+mkdir -p "${DATA_ROOT}/facturascripts" "${DATA_ROOT}/mysql" "${DATA_ROOT}/apache"
+
+if [[ ! -f "${DATA_ROOT}/apache/umbrel-proxy.conf" ]]; then
+	cat << 'CONF' > "${DATA_ROOT}/apache/umbrel-proxy.conf"
+# Honor HTTPS terminated by umbrelOS 2.1 app_proxy (including self-signed HTTPS)
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase X-Forwarded-Proto "https" HTTPS=on
+    SetEnvIfNoCase X-Forwarded-Proto "https" REQUEST_SCHEME=https
+</IfModule>
+CONF
+fi
+
+if [[ -f "${DATA_ROOT}/mysql/.gitkeep" ]]; then
+	rm -f "${DATA_ROOT}/mysql/.gitkeep"
+fi
