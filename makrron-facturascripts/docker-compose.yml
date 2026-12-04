@@ -12,6 +12,17 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+    command:
+      - bash
+      - -c
+      - |
+        cat <<'CONF' > /etc/apache2/conf-enabled/umbrel-proxy.conf
+        <IfModule mod_setenvif.c>
+            SetEnvIfNoCase X-Forwarded-Proto "https" HTTPS=on
+            SetEnvIfNoCase X-Forwarded-Proto "https" REQUEST_SCHEME=https
+        </IfModule>
+        CONF
+        exec facturascripts
     environment:
       FS_DB_HOST: makrron-facturascripts_mysql_1
       FS_DB_PORT: "3306"
@@ -20,7 +31,6 @@ services:
       FS_DB_PASS: ${APP_MAKRRON_FACTURASCRIPTS_DB_PASS}
     volumes:
       - ${APP_DATA_DIR}/data/facturascripts:/var/www/html
-      - ${APP_DATA_DIR}/data/apache/umbrel-proxy.conf:/etc/apache2/conf-enabled/umbrel-proxy.conf:ro
 
   mysql:
     image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
