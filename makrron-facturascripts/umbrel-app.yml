@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: finance
 name: FacturaScripts
-version: "2026.72"
+version: "2026.72-patch.1"
 tagline: Open-source ERP, invoicing, and accounting software
 description: >-
   FacturaScripts is a modern, open-source ERP, invoicing, and accounting platform built with PHP and Bootstrap 5. Designed for freelancers, SMEs, and accounting firms, it provides fast, intuitive management of invoices, quotes, delivery notes, customers, suppliers, inventory, and taxes.
@@ -25,11 +25,23 @@ description: >-
 
   ### 🛠️ First-Time Setup
 
-  On first launch, FacturaScripts will automatically connect to the bundled MySQL 8.0 database using pre-configured environment variables (`FS_DB_HOST=makrron-facturascripts_mysql_1`, `FS_DB_PORT=3306`, `FS_DB_NAME=facturascripts`, `FS_DB_USER=facturascripts`). Complete the web installer to create your administrator account and select your country/accounting plan.
+  When completing the FacturaScripts web installer on first launch, enter the following internal MySQL connection details:
+
+  - **Database Type**: `MySQL`
+  - **Host**: `makrron-facturascripts_mysql_1`
+  - **Port**: `3306`
+  - **Database Name**: `facturascripts`
+  - **User**: `facturascripts` (or `root`)
+  - **Password**: `facturascripts`
 releaseNotes: >-
+  - Simplified internal-only MySQL credentials (`facturascripts` / `facturascripts`) and documented them in the app description so users can complete the FacturaScripts web installer easily.
+
+
+  Previous FacturaScripts 2026.72 release notes:
+
   - Initial release for the Makrron Community App Store (FacturaScripts 2026.72).
 
-  - Bundled MySQL 8.0 database with healthcheck gating and deterministic credentials via exports.sh.
+  - Bundled MySQL 8.0 database with healthcheck gating.
 
   - Native multi-architecture support for both x86_64 (amd64) and ARM64 (Raspberry Pi 4/5, Umbrel Home).
 
