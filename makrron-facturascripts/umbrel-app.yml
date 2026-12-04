@@ -4,48 +4,53 @@ storage:
   dataRoot: data
 category: finance
 name: FacturaScripts
-version: "2026.72-patch.1"
+version: "2026.72-patch.2"
 tagline: Open-source ERP, invoicing, and accounting software
 description: >-
   FacturaScripts is a modern, open-source ERP, invoicing, and accounting platform built with PHP and Bootstrap 5. Designed for freelancers, SMEs, and accounting firms, it provides fast, intuitive management of invoices, quotes, delivery notes, customers, suppliers, inventory, and taxes.
 
 
-  ### ✨ Key Features
+  Key Features:
 
-  - **Invoicing & Quotes**: Generate, manage, and export quotes, orders, delivery notes, and invoices with customizable PDF templates.
+  - Invoicing & Quotes: Generate, manage, and export quotes, orders, delivery notes, and invoices with customizable PDF templates.
 
-  - **Accounting & Taxes**: Automated double-entry accounting, chart of accounts, tax summaries, and financial reporting.
+  - Accounting & Taxes: Automated double-entry accounting, chart of accounts, tax summaries, and financial reporting.
 
-  - **CRM & Contacts**: Centralized customer, supplier, and lead management with full document history.
+  - CRM & Contacts: Centralized customer, supplier, and lead management with full document history.
 
-  - **Extensible Plugin Ecosystem**: Install official and community plugins directly from the built-in admin panel.
+  - Extensible Plugin Ecosystem: Install official and community plugins directly from the built-in admin panel.
 
-  - **100% Private & Self-Hosted**: All business, client, and accounting data stays locally on your Umbrel server.
+  - 100% Private & Self-Hosted: All business, client, and accounting data stays locally on your Umbrel server.
 
 
-  ### 🛠️ First-Time Setup
+  First-Time Setup:
 
   When completing the FacturaScripts web installer on first launch, enter the following internal MySQL connection details:
 
-  - **Database Type**: `MySQL`
-  - **Host**: `makrron-facturascripts_mysql_1`
-  - **Port**: `3306`
-  - **Database Name**: `facturascripts`
-  - **User**: `facturascripts` (or `root`)
-  - **Password**: `facturascripts`
+  - Database Type: MySQL
+
+  - Host: makrron-facturascripts_mysql_1
+
+  - Port: 3306
+
+  - Database Name: facturascripts
+
+  - User: facturascripts (or root)
+
+  - Password: facturascripts
 releaseNotes: >-
-  - Simplified internal-only MySQL credentials (`facturascripts` / `facturascripts`) and documented them in the app description so users can complete the FacturaScripts web installer easily.
+  - Replaced custom icon with the official FacturaScripts icon.
+
+  - Formatted app description and release notes as clean plain text for Umbrel's native renderer.
 
 
-  Previous FacturaScripts 2026.72 release notes:
+  Previous FacturaScripts 2026.72-patch.1 release notes:
 
-  - Initial release for the Makrron Community App Store (FacturaScripts 2026.72).
+  - Simplified internal-only MySQL credentials (facturascripts / facturascripts) and documented them in the app description so users can complete the FacturaScripts web installer easily.
 
-  - Bundled MySQL 8.0 database with healthcheck gating.
+  - Bundled MySQL 8.0 database with healthcheck gating and native multi-architecture support (x86_64 and ARM64).
 
-  - Native multi-architecture support for both x86_64 (amd64) and ARM64 (Raspberry Pi 4/5, Umbrel Home).
-
-  - Full umbrelOS 2.0/2.1 compatibility: movable external storage (storage.dataRoot: data), pre-start hook for clean MySQL initialization, and local self-signed HTTPS reverse-proxy support.
+  - Full umbrelOS 2.0/2.1 compatibility: movable external storage and local self-signed HTTPS reverse-proxy support.
 developer: FacturaScripts
 website: https://facturascripts.com
 dependencies: []
@@ -54,7 +59,7 @@ support: https://facturascripts.com/contacto
 port: 8186
 gallery: []
 path: ""
-icon: https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.svg
+icon: https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.png
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false

@@ -18,7 +18,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-overleaf/icon.svg" width="32" height="32" valign="middle" /> **Overleaf** | Collaborative real-time LaTeX editor with instant PDF preview | `Developer` | `8185` | ![x86_64](https://img.shields.io/badge/arch-x86__64-informational?style=flat-square) |
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-simple-torrent/icon.svg" width="32" height="32" valign="middle" /> **SimpleTorrent** | Fast torrent client with modernized scrapers & shared downloads | `Networking` | `8086` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
-| <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.svg" width="32" height="32" valign="middle" /> **FacturaScripts** | Open-source ERP, invoicing, and accounting software | `Finance` | `8186` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
+| <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.png" width="32" height="32" valign="middle" /> **FacturaScripts** | Open-source ERP, invoicing, and accounting software | `Finance` | `8186` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
 
 ---
 
