@@ -109,7 +109,7 @@ Open-source ERP, invoicing, and accounting software powered by PHP and MySQL 8.0
 
 ---
 
-### 🍅 Pomodorum (v0.4.2)
+### 🍅 Pomodorum (v0.4.1)
 
 A calm, local-first deep work and Pomodoro suite built with Rust, React, and SQLite.
 

@@ -7,7 +7,7 @@ services:
       APP_PORT: 8788
 
   sync-server:
-    image: ghcr.io/makrron/pomodorum-sync-server:0.4.2@sha256:4e86f0c641707b64d7d1c748d9e5df7e9c65547de10fba2a6fda2f0583dad571
+    image: ghcr.io/makrron/pomodorum-sync-server:0.4.1@sha256:dff4379d2d0fa9b7b7ac2b8aaf04d3c174c6b652e3a85cdf0664bf6b57d95ac9
     restart: on-failure
     ports:
       - "8787:8787"
@@ -19,7 +19,7 @@ services:
       - ${APP_DATA_DIR}/data/sync:/data/sync
 
   web:
-    image: ghcr.io/makrron/pomodorum-web:0.4.2@sha256:b9f63c33dc8a5c429173abff8c5f42afb73255738ffdf650c254dd038f243a36
+    image: ghcr.io/makrron/pomodorum-web:0.4.1@sha256:4a3f3ee42f37a74490691946c3b914bb0fdea356499fb4a94e67bdcb8e53c312
     restart: on-failure
     depends_on:
       - sync-server
@@ -36,7 +36,7 @@ services:
       - ${APP_DATA_DIR}/data/web:/data/web
 
   mcp:
-    image: ghcr.io/makrron/pomodorum-mcp:0.4.2@sha256:337dfc95b9ba29714cbf3d3c171f62d240336a9532403943b9f9a088a54db5b5
+    image: ghcr.io/makrron/pomodorum-mcp:0.4.1@sha256:0591dc2dab320873f9f7804eb94374ac27af3bd690783a5468473b16056d0e44
     restart: on-failure
     depends_on:
       - web
