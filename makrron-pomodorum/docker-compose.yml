@@ -1,0 +1,52 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: makrron-pomodorum_web_1
+      APP_PORT: 8788
+
+  sync-server:
+    image: ghcr.io/makrron/pomodorum-sync-server:0.4.2@sha256:4e86f0c641707b64d7d1c748d9e5df7e9c65547de10fba2a6fda2f0583dad571
+    restart: on-failure
+    ports:
+      - "8787:8787"
+    environment:
+      SYNC_BIND_ADDR: "0.0.0.0:8787"
+      SYNC_DB_PATH: "/data/sync/pomodorum-sync.db"
+      SYNC_PAIRING_SECRET: "${APP_MAKRRON_POMODORUM_SYNC_SECRET}"
+    volumes:
+      - ${APP_DATA_DIR}/data/sync:/data/sync
+
+  web:
+    image: ghcr.io/makrron/pomodorum-web:0.4.2@sha256:b9f63c33dc8a5c429173abff8c5f42afb73255738ffdf650c254dd038f243a36
+    restart: on-failure
+    depends_on:
+      - sync-server
+    environment:
+      WEB_BIND_ADDR: "0.0.0.0:8788"
+      WEB_DATA_DIR: "/data/web"
+      WEB_DIST_DIR: "/app/dist"
+      WEB_SYNC_SERVER_URL: "http://sync-server:8787"
+      WEB_SYNC_PAIRING_SECRET: "${APP_MAKRRON_POMODORUM_SYNC_SECRET}"
+      WEB_RELEASES_URL: "https://github.com/makrron/pomodorum/releases"
+      WEB_EXTENSION_URL: "https://github.com/makrron/pomodorum/releases"
+      POMODORUM_MCP_BRIDGE_TOKEN: "${APP_MAKRRON_POMODORUM_MCP_TOKEN}"
+    volumes:
+      - ${APP_DATA_DIR}/data/web:/data/web
+
+  mcp:
+    image: ghcr.io/makrron/pomodorum-mcp:0.4.2@sha256:337dfc95b9ba29714cbf3d3c171f62d240336a9532403943b9f9a088a54db5b5
+    restart: on-failure
+    depends_on:
+      - web
+    ports:
+      - "8789:8789"
+    environment:
+      POMODORUM_DATA_DIR: "/data/web"
+      MCP_HTTP_BIND: "0.0.0.0:8789"
+      MCP_AUTH_TOKEN: "${APP_MAKRRON_POMODORUM_MCP_TOKEN}"
+      MCP_LIVE_BRIDGE_URL: "http://web:8788/api/v1/internal/mcp/call"
+      MCP_LIVE_BRIDGE_TOKEN: "${APP_MAKRRON_POMODORUM_MCP_TOKEN}"
+    volumes:
+      - ${APP_DATA_DIR}/data/web:/data/web

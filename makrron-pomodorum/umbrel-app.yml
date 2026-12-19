@@ -1,0 +1,33 @@
+manifestVersion: 1.1
+id: makrron-pomodorum
+storage:
+  dataRoot: data
+category: utilities
+name: Pomodorum
+version: "0.4.2"
+tagline: Calm local-first deep work timer, daily agenda and E2EE sync
+description: >-
+  Pomodorum is a calm, local-first deep work and Pomodoro suite inspired by Session.
+  This unified stack deploys the self-hosted web client, the zero-knowledge E2EE delta
+  sync server with live session SSE sync and embedded observability dashboard on port
+  8787, and an authenticated remote MCP server for AI assistants on port 8789.
+releaseNotes: >-
+  Initial release for Makrron Umbrel Community App Store (Pomodorum v0.4.2).
+  Includes multi-arch native images (linux/amd64 and linux/arm64) for sync-server,
+  web, and mcp, pinned by digest, with deterministic secrets via exports.sh and full
+  umbrelOS 2.0 storage compatibility.
+developer: makrron
+website: https://github.com/makrron/pomodorum
+dependencies: []
+repo: https://github.com/makrron/pomodorum
+support: https://github.com/makrron/pomodorum/issues
+port: 8788
+gallery: []
+path: ""
+icon: https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-pomodorum/icon.png
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+permissions: []
+submitter: makrron
+submission: https://github.com/makrron/umbrel-community-app-store

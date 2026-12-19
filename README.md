@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://umbrel.com"><img src="https://img.shields.io/badge/umbrelOS-Compatible-5351FB?style=flat-square&logo=linux" alt="umbrelOS Compatible" /></a>
-  <a href="https://github.com/makrron/umbrel-community-app-store"><img src="https://img.shields.io/badge/Apps-3%20Available-brightgreen?style=flat-square" alt="Available Apps" /></a>
+  <a href="https://github.com/makrron/umbrel-community-app-store"><img src="https://img.shields.io/badge/Apps-4%20Available-brightgreen?style=flat-square" alt="Available Apps" /></a>
   <a href="https://github.com/makrron/umbrel-community-app-store/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" /></a>
 </p>
 
@@ -19,6 +19,7 @@
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-overleaf/icon.svg" width="32" height="32" valign="middle" /> **Overleaf** | Collaborative real-time LaTeX editor with instant PDF preview | `Developer` | `8185` | ![x86_64](https://img.shields.io/badge/arch-x86__64-informational?style=flat-square) |
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-simple-torrent/icon.svg" width="32" height="32" valign="middle" /> **SimpleTorrent** | Fast torrent client with modernized scrapers & shared downloads | `Networking` | `8086` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
 | <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-facturascripts/icon.png" width="32" height="32" valign="middle" /> **FacturaScripts** | Open-source ERP, invoicing, and accounting software | `Finance` | `8186` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
+| <img src="https://raw.githubusercontent.com/makrron/umbrel-community-app-store/master/makrron-pomodorum/icon.png" width="32" height="32" valign="middle" /> **Pomodorum** | Calm local-first deep work timer, daily agenda, E2EE sync & MCP server | `Utilities` | `8788` | ![multi-arch](https://img.shields.io/badge/arch-multi--arch-success?style=flat-square) |
 
 ---
 
@@ -108,6 +109,17 @@ Open-source ERP, invoicing, and accounting software powered by PHP and MySQL 8.0
 
 ---
 
+### 🍅 Pomodorum (v0.4.2)
+
+A calm, local-first deep work and Pomodoro suite built with Rust, React, and SQLite.
+
+* **Unified Stack**: Runs `pomodorum-web` (`:8788`), `pomodorum-sync-server` (`:8787`, with live session SSE and embedded dashboard), and `pomodorum-mcp` (`:8789`, authenticated remote Streamable HTTP / SSE server).
+* **Deterministic Secrets**: `SYNC_PAIRING_SECRET` and `MCP_AUTH_TOKEN` are automatically generated per install via `exports.sh`.
+* **Optional E2EE Sync**: Configure an end-to-end encryption passphrase (`Argon2id` + `XChaCha20-Poly1305`) inside the web UI to sync across desktop and mobile devices.
+* **Multi-Arch Native**: Digest-pinned native images for `amd64` (x86_64) and `arm64` (aarch64).
+
+---
+
 ## 🛠️ Requirements & Compatibility
 
 * **umbrelOS**: 1.0 or newer (tested on 1.3+)
@@ -115,6 +127,7 @@ Open-source ERP, invoicing, and accounting software powered by PHP and MySQL 8.0
   * **Overleaf**: Intel/AMD (`x86_64`)
   * **SimpleTorrent**: Intel/AMD (`x86_64`) and ARM64 (`aarch64`)
   * **FacturaScripts**: Intel/AMD (`x86_64`) and ARM64 (`aarch64`)
+  * **Pomodorum**: Intel/AMD (`x86_64`) and ARM64 (`aarch64`)
 
 ---
 
